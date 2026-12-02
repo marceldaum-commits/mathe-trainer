@@ -2,6 +2,14 @@
 
 Neuester Beitrag oben.
 
+## 01.12.2026 – Wochenrunde, Beitrag Mathe-Trainer (nachgereicht am 02.12.)
+
+**Stand:** live 2.5.2, test 2.5.6 (Nullstellen finden, alles aus 2.5.5), Rückweg 2.5.5 = bdc31c6. Oberstufe 38 Einheiten, Klasse 5–10 38 Einheiten, 158 Aufgaben-Arten mit je fünf Stufen.
+- **Vorschlag:** Fr 04.12. Satz von Bayes (nachgeholt), Di 08.12. Normalverteilung rückwärts und Dichtefunktion, Fr 11.12. Prognose- und Konfidenzintervalle, Di 15.12. Kreuzprodukt, Fr 18.12. Abi-Pflichtteil ohne Taschenrechner.
+- **Ideen für andere Apps:** wie am 24.11. (Rechenblitz Potenzen/Wurzeln, KurvenFlug Wurzel- und Potenzfunktionen, Wissensgarten Paket, Raumlicht Treppe für 3×3-LGS).
+- **Offen:** V83 „Ab 16 allein“ (Rückmeldung im Postfach des Leitstands), V44 (Server schickt „modell“), Live-Gang 2.5.5.
+- **/nova/:** Der Mathe-Trainer ruft den Ordner nicht auf (VORLESEN aus seit 18.11.). Nur Namen im abgeschalteten Code.
+
 ## Dauerregel Arbeitsrhythmus (Auftrag über AppZentrale, 24.11.2026)
 
 - **Gearbeitet wird von Dienstag 15:00 (Berlin) bis Sonntag**, auch nachts, ohne feste Frist. Mathe-Trainer: Dienstag und Freitag neuer Inhalt (THEMEN-ROADMAP), dazwischen Prüfen, Fehler beheben, Nacharbeiten.
