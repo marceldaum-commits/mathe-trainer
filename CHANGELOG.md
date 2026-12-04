@@ -2,6 +2,10 @@
 
 Kurzfassung für Nutzer und Leitstand. Einzelheiten: `docs/PLAN.md` (Baulog) und `MELDUNG_AN_LEITSTAND.md`.
 
+## 2.5.8 – 04.12.2026 (Freitag-Update)
+- **Neue Einheit Oberstufe: „Satz von Bayes“** (Stochastik): den Baum umdrehen. Erst mit Anzahlen (Vierfeldertafel), dann mit Prozenten und Wahrscheinlichkeiten, negativ getestet, vier Maschinen und die Formel mit der Gesamtwahrscheinlichkeit. Mit Theorie (kurz und ausführlich), Formeln und Boss. Jede Aufgabe wird in einem eigenen Test aus dem Aufgabentext neu nachgerechnet.
+- Sonst unverändert gegenüber 2.5.7.
+
 ## 2.5.7 – 04.12.2026 (Hinweis-Diät, Recht V91d/V91e)
 - **Kürzere Hinweise** mit „Mehr dazu →“ zur Website (Anker /gut-zu-wissen/ und Datenschutzerklärung) an diesen Stellen:
   - Startseite (Probestunde, Persönliche Nachhilfe)

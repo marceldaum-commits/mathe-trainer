@@ -43,6 +43,7 @@ import { genKoordPunkt, genKoordSpiegel, genParallelogramm, genGeradeGleich, gen
 import { genMittelwertFkt, genBestand, genBestandExtrem } from './a/gen12.js';
 import { genGauss } from './a/gen13.js';
 import { genNullAuskl, genNullSubst, genNullPoly } from './a/gen14.js';
+import { genBayes } from './a/gen15.js';
 
 const T = (s) => `<div class="big">${tex(s, true)}</div>`;
 
@@ -628,10 +629,26 @@ const OBER = [
       { id: 'mix', kind: 'Festigen', title: 'Nullstellen gemischt', run: quiz([genNullAuskl, genNullSubst, genNullPoly, genNullAuskl, genNullSubst, genNullPoly]) },
     ],
   },
+  {
+    id: 's-bayes', area: 'stochastik', title: 'Satz von Bayes', sub: 'Den Baum umdrehen: von der Wirkung zurück auf die Ursache',
+    steps: [
+      { id: 'regel', kind: 'Benennen', title: 'Den Baum umdrehen', run: info([
+        { title: 'Positiv getestet – und jetzt?', html: `<p>Eine Krankheit trifft 20 von 1000 Personen. Der Test erkennt 95 % der Kranken und schlägt bei 5 % der Gesunden fälschlich an.</p>${T('\\text{krank und positiv: }19\\qquad\\text{gesund und positiv: }49')}<p>Von allen <b>68</b> Positiven sind nur <b>19</b> wirklich krank: ${tex('\\dfrac{19}{68}')}. Das ist weniger, als man denkt, weil es viel mehr Gesunde als Kranke gibt.</p>` },
+        { title: 'Die Formel', html: `${T('P(A\\mid B)=\\dfrac{P(A)\\cdot P(B\\mid A)}{P(A)\\cdot P(B\\mid A)+P(\\overline A)\\cdot P(B\\mid\\overline A)}')}<p>Im Zähler steht der Pfad „${tex('A')} und ${tex('B')}“, im Nenner die Summe aller Pfade zu ${tex('B')}. Man dreht die Bedingung um: Aus ${tex('P(B\\mid A)')} wird ${tex('P(A\\mid B)')}.</p>` },
+      ]) },
+      { id: 'zaehlen', kind: 'Brücke', title: 'Mit Anzahlen rechnen', run: quiz([genBayes, genBayes, genBayes, genBayes]) },
+      { id: 'vertiefen', kind: 'Benennen', title: 'Negativ getestet, mehrere Ursachen', run: info([
+        { title: 'Gegenfall: negativ getestet', html: `<p>Genauso fragt man: Wie viele der <b>negativ</b> Getesteten sind gesund? ${tex('\\dfrac{\\text{gesund und negativ}}{\\text{alle Negativen}}')}. Immer nur die Spalte betrachten, nach der gefragt ist.</p>` },
+        { title: 'Mehrere Ursachen', html: `<p>Fertigen mehrere Maschinen dasselbe Teil, zählst du erst, wie viele fehlerhafte Teile jede liefert. Der Anteil einer Maschine an <b>allen fehlerhaften</b> Teilen ist die gesuchte Wahrscheinlichkeit.</p>` },
+      ]) },
+      { id: 'mehr', kind: 'Brücke', title: 'Bayes in allen Varianten', run: quiz([genBayes, genBayes, genBayes, genBayes, genBayes]) },
+      { id: 'mix', kind: 'Festigen', title: 'Satz von Bayes gemischt', run: quiz([genBayes, genBayes, genBayes, genBayes, genBayes, genBayes]) },
+    ],
+  },
 ];
 const OBER_AREAS = [
   { id: 'analysis', title: 'Analysis', soon: ['Abi-Pflichtteil ohne Taschenrechner', 'Stetigkeit und Differenzierbarkeit', 'Wachstum und Differentialgleichungen', 'Integrationsverfahren'] },
-  { id: 'stochastik', title: 'Stochastik', soon: ['Satz von Bayes: Baum umdrehen', 'Normalverteilung rückwärts', 'Dichtefunktion: Wahrscheinlichkeit als Fläche', 'Prognose- und Konfidenzintervalle', 'Gütefunktion', 'Warten auf den ersten Treffer', 'Übergangsprozesse mit Matrizen'] },
+  { id: 'stochastik', title: 'Stochastik', soon: ['Normalverteilung rückwärts', 'Dichtefunktion: Wahrscheinlichkeit als Fläche', 'Prognose- und Konfidenzintervalle', 'Gütefunktion', 'Warten auf den ersten Treffer', 'Übergangsprozesse mit Matrizen'] },
   { id: 'geometrie', title: 'Analytische Geometrie', soon: ['Kreuzprodukt: Fläche und Volumen', 'Linear abhängig oder unabhängig?', 'Beweisen mit Vektoren', 'Matrizen und Abbildungen'] },
   { id: 'pruefung', title: 'Prüfung', soon: ['Musterlösungen lesen', 'Zeit einteilen'] },
 ];
@@ -710,6 +727,8 @@ const META = {
     formeln: [['Dreiecksform', '\\begin{array}{l}a_{11}x+a_{12}y+a_{13}z=b_1\\\\a_{22}y+a_{23}z=b_2\\\\a_{33}z=b_3\\end{array}'], ['Eliminieren', '\\text{II}-f\\cdot\\text{I}\\quad\\text{mit}\\quad f=\\dfrac{a_{21}}{a_{11}}'], ['Keine Lösung', '0=c\\ (c\\neq 0)\\ \\Rightarrow\\ L=\\{\\ \\}'], ['Unendlich viele', '0=0\\ \\Rightarrow\\ \\text{eine Unbekannte frei wählbar}']] },
   'a-nullst': { boss: ['Null-Nashorn', 'f=0', [genNullAuskl, genNullSubst, genNullPoly]], why: 'Nullstellen sind die Stellen, an denen ein Graph die x-Achse schneidet: der Aufprall eines Balls, der Break-even-Punkt einer Firma, der Zeitpunkt, an dem ein Becken leer ist. In jeder Kurvendiskussion im Abi steht als Erstes: Nullstellen bestimmen.',
     formeln: [['Satz vom Nullprodukt', 'a\\cdot b=0\\ \\Rightarrow\\ a=0\\ \\text{oder}\\ b=0'], ['Ausklammern', 'x^3-4x^2+3x=x\\,(x^2-4x+3)'], ['Substitution', 'ax^4+bx^2+c=0\\ \\xrightarrow{z=x^2}\\ az^2+bz+c=0'], ['Rücksubstitution', 'x^2=z\\ \\Rightarrow\\ x=\\pm\\sqrt z\\ (z\\ge 0)'], ['Polynomdivision', 'f(x_0)=0\\ \\Rightarrow\\ f(x)=(x-x_0)\\cdot q(x)']] },
+  's-bayes': { boss: ['Bayes-Bär', 'P(A|B)', [genBayes]], why: 'Ob ein positiver Test wirklich Krankheit bedeutet, ob ein Spam-Filter richtig liegt oder welche Maschine ein fehlerhaftes Teil gefertigt hat: Immer wird von der Wirkung auf die Ursache zurückgeschlossen. Der Satz von Bayes verhindert den klassischen Denkfehler, die beiden Richtungen zu verwechseln.',
+    formeln: [['Satz von Bayes', 'P(A\\mid B)=\\dfrac{P(A)\\cdot P(B\\mid A)}{P(B)}'], ['Gesamtwahrscheinlichkeit', 'P(B)=P(A)\\cdot P(B\\mid A)+P(\\overline A)\\cdot P(B\\mid\\overline A)'], ['Mit Anzahlen', 'P(A\\mid B)=\\dfrac{\\text{A und B}}{\\text{alle B}}'], ['Nicht verwechseln', 'P(A\\mid B)\\neq P(B\\mid A)']] },
   's-test2': { boss: ['Histo-Hydra', 'H₀', [genBinomVerteilung, genMengen, genHistogramm, genRueckwaerts, genZweiseitig, genStetig]], why: 'Ob eine Münze fair ist, ein Medikament anders wirkt oder eine Maschine falsch eingestellt ist: Abweichungen in beide Richtungen prüft man zweiseitig. Histogramme und Dichten zeigen auf einen Blick, womit zu rechnen ist – in der Qualitätskontrolle genauso wie in Wahlumfragen.',
     formeln: [['Einzelwahrscheinlichkeit', 'P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}'], ['Kumuliert', 'P(X\\ge k)=1-P(X\\le k-1)'], ['Vereinigung', 'P(A\\cup B)=P(A)+P(B)-P(A\\cap B)'], ['Annahmebereich (5 %)', '[\\mu-1{,}96\\sigma;\\ \\mu+1{,}96\\sigma]'], ['Mindestens ein Treffer', '1-(1-p)^n\\ge s'], ['Dichte', 'P(a\\le X\\le b)=\\displaystyle\\int_a^b f(x)\\,dx']] },
   'g-abstand2': { boss: ['Lot-Leopard', '⊥', [genHesse, genSchnittgerade, genWindschief, genSpiegelung, genBewegung]], why: 'Flugsicherung, Robotik und jedes 3D-Spiel rechnen ständig Abstände aus: Wie nah kommen sich zwei Flugbahnen? Wo trifft ein Lichtstrahl sein Spiegelbild? Fast immer führt der Weg über eine Senkrechte.',

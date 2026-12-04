@@ -16,6 +16,7 @@ const DATEIEN = [
   ['gen12', () => import('./gen12.js')],
   ['gen13', () => import('./gen13.js')],
   ['gen14', () => import('./gen14.js')],
+  ['gen15', () => import('./gen15.js')],
 ];
 /** Holt alle Aufgaben-Erzeuger (einmal; weitere Aufrufe bekommen dasselbe Versprechen). Schlägt das Laden fehl, darf neu versucht werden. */
 export function ladeAufgaben() {
