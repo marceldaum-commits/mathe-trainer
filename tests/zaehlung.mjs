@@ -28,8 +28,8 @@ try {
     // Probestunde aus dem Lernstand (Bericht für Eltern)
     // Elternbericht liegt hinter dem Tor; der Probestunden-Hinweis erscheint nur bei objektiven Schwierigkeiten (V15), der Link ist anonym (kein Thema, keine Klasse)
     await p.goto(`${BASE}#/bericht`); await torFalls(p); await p.waitForSelector('a[href*="probestunde"][data-anonym]');
-    const [neu] = await Promise.all([c.waitForEvent('page', { timeout: 5000 }).catch(() => null), p.click('a[href*="probestunde"]')]);
-    const ziel = neu ? neu.url() : await p.evaluate(() => document.querySelector('a[href*="probestunde"]').href);
+    const [neu] = await Promise.all([c.waitForEvent('page', { timeout: 5000 }).catch(() => null), p.click('a[href*="probestunde"][data-anonym]')]);
+    const ziel = neu ? neu.url() : await p.evaluate(() => document.querySelector('a[href*="probestunde"][data-anonym]').href);
     ok(/src=mathetrainer-lernstand/.test(ziel) && !/thema=|klasse=/.test(ziel), `${name}: Probestunden-Link (Elternbericht, hinter dem Tor) anonym: mit src, ohne Thema und Klasse (${ziel})`);
     if (neu) await neu.close();
     await p.goto(`${BASE}#/eltern`); await torFalls(p); await p.waitForTimeout(500);
@@ -50,7 +50,7 @@ try {
     if (shots) { await p.locator('#st-zaehl-box').scrollIntoViewIfNeeded(); await p.locator('#st-zaehl-box').screenshot({ path: `${shots}/zaehlung-schalter-${name}.png` }); }
     await p.click('#st-zaehl');
     const vorher = zaehl.length;
-    await p.goto(`${BASE}#/bericht`); await torFalls(p); await p.waitForTimeout(600); await p.click('a[href*="probestunde"]', { timeout: 1500 }).catch(() => {}); await p.reload(); await p.waitForTimeout(1200);
+    await p.goto(`${BASE}#/bericht`); await torFalls(p); await p.waitForTimeout(600); await p.click('a[href*="probestunde"][data-anonym]', { timeout: 1500 }).catch(() => {}); await p.reload(); await p.waitForTimeout(1200);
     ok(zaehl.length === vorher, `${name}: Schalter aus → kein Aufruf (${zaehl.length - vorher} gesendet)`);
     ok(!err.length, `${name}: keine Skriptfehler (${err.slice(0, 2).join(' | ')})`);
     await b.close();

@@ -2,6 +2,14 @@
 
 Neueste Meldung oben. Keine Geheimnisse, keine Personendaten (dieses Repo ist öffentlich, siehe Punkt 1).
 
+## 04.12.2026 (119) – 2.5.7 auf test: Hinweis-Diät nach Recht V91d/V91e
+
+- **Was:** Kürzere Hinweise mit „Mehr dazu →“ (Startseite, Elternbericht-Hinweis, Zählung, Pro-Code, Pro-Preise, Eltern-Handy, Fehler melden, Familien-Einwilligung aufklappbar). Kinder-Tipp Kl. 9–10 nur „Für Eltern: Infos zur kostenlosen Probestunde →“. Preise, Laufzeit, Einlösefrist und „Kein Abo – endet automatisch.“ bleiben sichtbar. KI-Kennzeichnung und Eltern-Sperre unverändert.
+- **Rechtsbezug: ja** (V91d/V91e, Freigabe von Recht am 03.12.). Ankerlinks zeigen auf /gut-zu-wissen/#probestunde, #lern-apps, #kauf und die Datenschutzerklärung #mathe-trainer, #eltern-kopplung, #fehler-melden. Fehlt ein Anker, bitte der Leitstand anlegen (Absprache V91e).
+- **Rückweg:** 2.5.6 = 87da1f4. Live ist weiterhin 2.5.2.
+- **Bildschirmfotos** vorher/nachher: docs/hinweis-diaet/ (Branch arbeit).
+- **Geprüft:** check grün, alle Browser-Tests, e2e auf allen fünf Stufen.
+
 ## 27.11.2026 (118) – 2.5.6 auf test: Einheit „Nullstellen finden“ (Freitag-Update)
 
 - **Neu:** Oberstufe, Analysis: „Nullstellen finden“ (Ausklammern, Substitution, Polynomdivision) mit Theorie, Formeln, Boss. Sonst gleich wie 2.5.5.
