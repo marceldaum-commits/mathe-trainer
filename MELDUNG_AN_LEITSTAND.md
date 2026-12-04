@@ -2,6 +2,13 @@
 
 Neueste Meldung oben. Keine Geheimnisse, keine Personendaten (dieses Repo ist öffentlich, siehe Punkt 1).
 
+## 04.12.2026 (120) – 2.5.8 auf test: Einheit „Satz von Bayes“ (Freitag-Update)
+
+- **Neu:** Oberstufe, Stochastik: „Satz von Bayes“ (Baum umdrehen) mit Theorie, Formeln, Boss. Enthält die Hinweis-Diät aus 2.5.7.
+- **Rechtsbezug: nein** (reiner Mathe-Inhalt). Der Rechtsbezug von 2.5.7 (V91d/V91e) bleibt bestehen und ist in (119) gemeldet.
+- **Rückweg:** 2.5.7 = 20677ac. Live ist weiterhin 2.5.2.
+- **Geprüft:** check grün (159 Aufgaben-Arten, jede Aufgabe aus dem Aufgabentext neu nachgerechnet), alle Browser-Tests, e2e auf allen fünf Stufen.
+
 ## 04.12.2026 (119) – 2.5.7 auf test: Hinweis-Diät nach Recht V91d/V91e
 
 - **Was:** Kürzere Hinweise mit „Mehr dazu →“ (Startseite, Elternbericht-Hinweis, Zählung, Pro-Code, Pro-Preise, Eltern-Handy, Fehler melden, Familien-Einwilligung aufklappbar). Kinder-Tipp Kl. 9–10 nur „Für Eltern: Infos zur kostenlosen Probestunde →“. Preise, Laufzeit, Einlösefrist und „Kein Abo – endet automatisch.“ bleiben sichtbar. KI-Kennzeichnung und Eltern-Sperre unverändert.
