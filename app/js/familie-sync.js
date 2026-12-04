@@ -14,7 +14,7 @@ export const DSE_10M = 'https://www.mathenachhilfe-online.com/datenschutz/#10m';
 /** Pflichttext (Marcel wörtlich, FAMILIEN-SPEICHER.md v1.5; Recht A6: nur dieser eine Einwilligungstext). */
 export const PFLICHTTEXT = 'Eure Lernstände werden verschlüsselt auf unserem Server in Deutschland gespeichert. Der Schlüssel liegt auf euren Geräten. Damit wir euch helfen können, falls ihr den Familien-Zugang verliert, hinterlegen wir zusätzlich eine verschlüsselte Notfall-Kopie. Sie lässt sich nur mit einem getrennt und offline aufbewahrten Schlüssel von Mathenachhilfe Online öffnen. Technisch könnten wir damit eure Lernstände lesen; wir tun das nicht und nutzen ihn nur, wenn ihr uns um Wiederherstellung bittet. Jede Wiederherstellung seht ihr hier im Protokoll.';
 /** Sicherheitshinweis (Recht V8): steht NICHT im Pflichttext, sondern dauerhaft auf der Familien-Seite und bei Link, QR-Code und Notfall-Blatt. */
-export const SICHERHEITSHINWEIS = 'Wer den Familien-Link oder den QR-Code hat, kann die Lernstände eurer Familie öffnen, ändern und löschen. Teilt ihn nur mit Personen, denen ihr vertraut, und bewahrt das Notfall-Blatt sicher auf.';
+export const SICHERHEITSHINWEIS = 'Wer euren Familien-Link hat, kann die Lernstände öffnen, ändern und löschen. Teilt ihn nur in der Familie.';
 export const FAMILIE_WEG = 'Diese Familie gibt es nicht mehr. Lernstand bleibt auf diesem Gerät.';
 
 /** Zusammenführen zweier Stände: Zahlen größer gewinnt, Objekte feldweise, Listen vereinigt, sonst der eigene Wert (nie still überschreiben). */

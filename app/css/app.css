@@ -1111,3 +1111,7 @@ html.kinder .site-top{display:none}
   .theorie .b-seite>.t-merk{grid-column:2;grid-row:1 / span 80;position:sticky;top:72px;max-height:calc(100dvh - 92px);overflow:auto}
   .theorie .b-seite>.t-inhalt{margin-bottom:12px}
 }
+
+/* Hinweis-Diät (V91): „Mehr dazu →“ und aufklappbare Hinweise */
+.mehr{font-weight:700;white-space:nowrap}
+.fa-hinweise summary{cursor:pointer;font-weight:700;margin:4px 0}

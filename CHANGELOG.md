@@ -2,6 +2,16 @@
 
 Kurzfassung für Nutzer und Leitstand. Einzelheiten: `docs/PLAN.md` (Baulog) und `MELDUNG_AN_LEITSTAND.md`.
 
+## 2.5.7 – 04.12.2026 (Hinweis-Diät, Recht V91d/V91e)
+- **Kürzere Hinweise** mit „Mehr dazu →“ zur Website (Anker /gut-zu-wissen/ und Datenschutzerklärung) an diesen Stellen:
+  - Startseite (Probestunde, Persönliche Nachhilfe)
+  - Elternbericht-Hinweis
+  - Zählung, Pro-Code, Pro-Preise (Preise, MwSt., Laufzeit und „Kein Abo – endet automatisch.“ bleiben sichtbar)
+  - Eltern-Handy koppeln, Fehler melden
+- **Kinder-Tipp Klasse 9–10:** nur noch „Für Eltern: Infos zur kostenlosen Probestunde →“ (führt durchs Eltern-Tor). Der Satz, der Kinder auffordert, ihre Eltern zu fragen, ist weg.
+- **Familien-Speicher:** Einwilligung als kurze Zeile mit aufklappbaren „Hinweisen“. Der Sicherheitshinweis bleibt sichtbar, aber kurz.
+- Unverändert: KI-Kennzeichnung, Eltern-Sperre, Preise und Kaufknopf.
+
 ## 2.5.6 – 27.11.2026 (Freitag-Update)
 - **Neue Einheit Oberstufe: „Nullstellen finden“** (Analysis): Ausklammern mit Satz vom Nullprodukt, Substitution bei x⁴/x²/Zahl mit Rücksubstitution, Polynomdivision mit Horner-Schema. Mit Theorie (kurz und ausführlich), Formeln, Boss und fünf Schwierigkeitsstufen. Jede Aufgabe wird in einem eigenen Test unabhängig nachgerechnet.
 - Sonst unverändert gegenüber 2.5.5.

@@ -1,5 +1,6 @@
 // Karte „Eltern-Handy koppeln“ (Einstellungen und eigene Seite #/eltern, erreichbar über „Mehr“). Logik: eltern.js.
 import { $, h, esc, ICON, toast, sfx } from './ui.js';
+import { mehr, dse } from './mehr.js';
 import { familieKarte } from './familie-ui.js';
 import { kopplung, koppeln, elternLink, senden, aufheben, sicherungHolen, uebernehmen, hatLernstand } from './eltern.js';
 
@@ -13,7 +14,7 @@ export function elternKarte() {
     const k = kopplung();
     if (!k) {
       el.innerHTML = `<h3>Eltern-Handy koppeln</h3>
-        <small class="muted">Eltern sehen dann auf ihrem eigenen Handy, wie viel geübt wurde, was schon sitzt und wo es hakt – ohne Konto. Der Bericht wird hier im Gerät verschlüsselt; der Server kann ihn nicht lesen. Aufheben geht jederzeit.</small>
+        <small class="muted">Eltern sehen den Fortschritt auf ihrem eigenen Handy – ohne Konto. ${mehr(dse('eltern-kopplung'))}</small>
         <label class="stack" style="gap:4px"><small><b>Spitzname</b> (freiwillig, steht dann über dem Bericht)</small><input class="field" id="el-name" type="text" maxlength="20" autocomplete="off" placeholder="z. B. Lea"></label>
         <button class="btn" id="el-los" type="button">Eltern-Handy koppeln</button>
         <small class="muted">Bei gekoppeltem Eltern-Handy wird zusätzlich eine Ende-zu-Ende-verschlüsselte Sicherung des Lernstands gespeichert (siehe Datenschutzerklärung 10i). So geht beim Handywechsel nichts verloren.</small>

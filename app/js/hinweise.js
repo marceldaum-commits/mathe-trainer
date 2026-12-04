@@ -6,6 +6,7 @@
 //  • Zählung „Probestunden-Link angetippt“ nur anonym: Links tragen data-anonym → zaehler.js hängt weder Thema noch Klasse an.
 import { esc } from './ui.js';
 import { store } from './store.js';
+import { mehr, gzw } from './mehr.js';
 
 const KEY = 'mathetrainer.hinweise', TAG = 864e5;
 const lese = () => { try { return JSON.parse(globalThis.localStorage?.getItem(KEY) || '{}') || {}; } catch { return {}; } };
@@ -24,8 +25,7 @@ export function tippKl910(jetzt = Date.now()) {
   if (!['9', '10'].includes(store.jahrgang) || hinweiseAus()) return '';
   const o = lese(); if (o.tipp && jetzt - o.tipp < 7 * TAG) return '';
   o.tipp = jetzt; schreibe(o);
-  return `<div class="tipp-910" role="note"><p>Tipp: Wenn ein Thema länger hakt, kann eine persönliche Erklärung helfen. Mit deinen Eltern könnt ihr bei uns eine kostenlose, unverbindliche Probestunde anfragen.</p>
-  <div class="row"><a class="btn small line" data-anonym href="${PROBE_LINK}" target="_blank" rel="noopener">Mehr erfahren</a><button class="btn small ghost" type="button" data-tipp-weg aria-label="Tipp ausblenden">✕</button></div></div>`;
+  return `<div class="tipp-910" role="note"><div class="row"><a class="btn small line" data-anonym href="${PROBE_LINK}" target="_blank" rel="noopener">Für Eltern: Infos zur kostenlosen Probestunde →</a><button class="btn small ghost" type="button" data-tipp-weg aria-label="Tipp ausblenden">✕</button></div></div>`;
 }
 
 /** Hinweis im Elternbericht: Thema mit objektiven Schwierigkeiten (nur im Gerät berechnet) oder ''. */
@@ -37,7 +37,7 @@ export function elternHinweis(name = '', jetzt = Date.now()) {
   if (!kand) return '';
   zuletzt[kand.thema] = jetzt; o.zuletzt = zuletzt; schreibe(o);
   const wer = name ? esc(name) : 'euer Kind';
-  return `<section class="card stack nur-web elternhinweis" data-hinweis="elternbericht" role="note"><p><b>Hinweis:</b> In ${esc(kand.thema)} hat ${wer} in den letzten Wochen öfter Schwierigkeiten. Das ist normal und lässt sich üben – die App zeigt dazu passende Übungen. Wenn ihr persönliche Unterstützung möchtet: Unser Angebot – eine kostenlose, unverbindliche Probestunde Online-Nachhilfe.</p>
+  return `<section class="card stack nur-web elternhinweis" data-hinweis="elternbericht" role="note"><p><b>Hinweis:</b> In ${esc(kand.thema)} hakt es öfter. Kostenlose Probestunde anfragen. ${mehr(gzw('probestunde'))}</p>
   <div class="row"><a class="btn small" data-anonym href="${PROBE_LINK}" target="_blank" rel="noopener">Probestunde anfragen</a><button class="btn small ghost" type="button" data-hinweise-aus>Solche Hinweise ausblenden</button></div></section>`;
 }
 

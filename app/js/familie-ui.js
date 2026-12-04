@@ -11,7 +11,7 @@ const text = (r) => GRUND[r?.grund] || 'Das hat gerade nicht geklappt.';
 /** Sicherheitshinweis (Recht V8) – dauerhaft auf der Familien-Seite und bei Link, QR-Code und Notfall-Blatt. */
 const sicher = () => `<small class="muted fa-sicher" role="note">${esc(FS.SICHERHEITSHINWEIS)}</small>`;
 /** Einwilligung (Recht A6): nur dieser Text, Link zur Datenschutzerklärung, Knopf nicht vorausgewählt. */
-const einwilligung = (knopf) => `<div class="fa-einw"><p>${esc(FS.PFLICHTTEXT)}</p><p><a href="${FS.DSE_10M}" target="_blank" rel="noopener">Mehr dazu in der Datenschutzerklärung (Abschnitt 10m)</a></p>
+const einwilligung = (knopf) => `<div class="fa-einw"><p><b>Einverstanden:</b> Eure Lernstände werden auf unserem Server gespeichert und zwischen euren Lern-Apps geteilt – ohne Konto.</p><details class="fa-hinweise"><summary>Hinweise</summary><p>${esc(FS.PFLICHTTEXT)}</p><p><a href="${FS.DSE_10M}" target="_blank" rel="noopener">Mehr dazu in der Datenschutzerklärung (Abschnitt 10m)</a></p></details>
   <div class="row"><button class="btn" id="fa-ok" type="button">${knopf}</button><button class="btn ghost" id="fa-nein" type="button">Abbrechen</button></div><small class="muted" id="fa-note" role="status"></small></div>`;
 
 export function familieKarte() {

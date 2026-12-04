@@ -28,6 +28,7 @@ import { umzugBeimStart } from './umzug.js';
 import { aufLernen } from './ort.js';
 import { torStarten, torOffen, elternTor } from './tor.js';
 import { hilfeKind, tippKl910, hinweiseStarten } from './hinweise.js';
+import { mehr, gzw } from './mehr.js';
 import { kiKopierVermerk } from './kimarke.js';
 import { spielHinweis } from './querverweise.js';
 import { familieAutomatik } from './familie-sync.js';
@@ -167,7 +168,8 @@ function home() {
     <section class="areas">${AREAS.map((a) => areaCard(a, a.id === 'pruefung' ? '#/pruefung' : `#/g/${a.id}`)).join('')}${istOber() ? '' : areaLink('#/pruefung', 'Teste dich', 'Arbeitsblatt, Probe-Arbeit, freies Üben')}</section>
     <div id="today" class="stack"></div>
     <section class="cta schmal nur-web">
-      <h2>Hängt es an einer Stelle?</h2>
+      <h2>Hängt es?</h2>
+      <p>Kostenlose Probestunde anfragen. ${mehr(gzw('probestunde'))}</p>
       <div class="row"><a class="btn small" href="${CONFIG.probestunde}" target="_blank" rel="noopener">Gratis Probestunde</a><a class="btn small line site" href="${CONFIG.website}" target="_blank" rel="noopener">Zur Website ↗</a></div>
     </section>
     ${footer()}
@@ -317,7 +319,7 @@ function mehrView() {
     <div id="install"></div>
     <section class="cta nur-web">
       <h2>Persönliche Nachhilfe</h2>
-      <p>Wenn es an einem Thema länger hakt: In einer kostenlosen Probestunde klären wir gemeinsam, was hilft.</p>
+      <p>Persönliche Nachhilfe – kostenlos und unverbindlich testen. ${mehr(gzw('probestunde'))}</p>
       <a class="btn" href="${CONFIG.probestunde}" target="_blank" rel="noopener">Gratis Probestunde ${ICON.right}</a>
       <a class="btn line site" href="${CONFIG.website}" target="_blank" rel="noopener">Zur Website ↗</a>
     </section>

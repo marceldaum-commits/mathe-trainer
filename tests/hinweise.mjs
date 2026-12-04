@@ -25,9 +25,9 @@ try {
         const kind = H.hilfeKind(), t1 = H.tippKl910(), t2 = H.tippKl910(), e1 = H.elternHinweis('Lea'), e2 = H.elternHinweis('Lea'); H.hinweiseSetzen(false); const e3 = H.elternHinweis('Lea'), t3 = H.tippKl910(Date.now() + 8 * 864e5); H.hinweiseSetzen(true);
         const spaeter = H.elternHinweis('Lea', Date.now() + 29 * 864e5); return { kind, t1, t2, e1, e2, e3, t3, spaeter }; }, BASE);
       ok(r.kind.includes(SATZ) && !/https?:|Probestunde|Eltern(bereich|-?bericht)/.test(r.kind.replace(SATZ, '')) && /Leichter üben/.test(r.kind) && /Erklärung ansehen/.test(r.kind), `${was}: Hilfesatz wörtlich, ohne Außenlink und ohne Probestunde`);
-      if (jg === '9') ok(/Tipp: Wenn ein Thema länger hakt/.test(r.t1) && /Mehr erfahren/.test(r.t1) && r.t2 === '' && /data-anonym/.test(r.t1) && !/€/.test(r.t1), `${was}: Tipp Kl. 9–10, 1× pro Woche, anonym, ohne Preis`);
+      if (jg === '9') ok(/Für Eltern: Infos zur kostenlosen Probestunde/.test(r.t1) && !/Eltern eine Probestunde|mit deinen Eltern/i.test(r.t1) && r.t2 === '' && /data-anonym/.test(r.t1) && !/€/.test(r.t1), `${was}: Tipp Kl. 9–10, 1× pro Woche, anonym, ohne Preis`);
       else ok(r.t1 === '', `${was}: kein Tipp außerhalb Kl. 9–10`);
-      ok(/In Brüche hat Lea in den letzten Wochen öfter Schwierigkeiten/.test(r.e1) && /Probestunde anfragen/.test(r.e1) && /data-hinweise-aus/.test(r.e1) && r.e2 === '' && r.e3 === '' && /In Brüche hat Lea/.test(r.spaeter), `${was}: Elternhinweis wörtlich; 1× in 4 Wochen je Thema; ausblendbar`);
+      ok(/In Brüche hakt es öfter\. Kostenlose Probestunde anfragen\./.test(r.e1) && /Mehr dazu/.test(r.e1) && /data-hinweise-aus/.test(r.e1) && r.e2 === '' && r.e3 === '' && /In Brüche hakt es öfter/.test(r.spaeter), `${was}: Elternhinweis wörtlich; 1× in 4 Wochen je Thema; ausblendbar`);
       ok(jg !== '9' || r.t3 === '', `${was}: Tipp bei ausgeblendeten Hinweisen nie`);
       // Einstellungen: Schnell-Schalter frei, Eltern-Bereiche hinter dem Tor
       await p.goto(`${BASE}#/einstellungen`); await p.waitForSelector('#st-klang');

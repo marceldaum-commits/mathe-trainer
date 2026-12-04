@@ -1,20 +1,18 @@
 // Service Worker: macht die App offline nutzbar und liefert Updates aus.
 // CACHE muss zur VERSION in js/config.js passen; ASSETS pflegt `npm run fix` (tools/check.mjs).
-const CACHE = 'mathetrainer-2.5.6';
+const CACHE = 'mathetrainer-2.5.7';
 const ASSETS = [
   "./",
   "b/app.js",
+  "b/teil-3TUYWPIM.js",
+  "b/teil-4KMULH7O.js",
   "b/teil-4ODG3JOV.js",
-  "b/teil-57WPQMXT.js",
   "b/teil-5E7PLSZE.js",
-  "b/teil-5EHT5ZQR.js",
   "b/teil-63D4EAQU.js",
   "b/teil-655WJTGU.js",
   "b/teil-67GCIAJT.js",
-  "b/teil-6LLSRMMZ.js",
   "b/teil-6UKAS6GI.js",
   "b/teil-6YPP5Y2A.js",
-  "b/teil-AJPF3KVV.js",
   "b/teil-DAPPECUB.js",
   "b/teil-DDBK2QRT.js",
   "b/teil-DXMDQFH4.js",
@@ -25,7 +23,6 @@ const ASSETS = [
   "b/teil-IOIRKVFP.js",
   "b/teil-KTQ3GSC6.js",
   "b/teil-NIO7452L.js",
-  "b/teil-O7O4APIN.js",
   "b/teil-PJH6JK6Y.js",
   "b/teil-PO5GSX6O.js",
   "b/teil-RGHCVOOI.js",
@@ -34,6 +31,9 @@ const ASSETS = [
   "b/teil-WPYTUFZO.js",
   "b/teil-XMT4CFJE.js",
   "b/teil-XSOTRDSB.js",
+  "b/teil-YIEPVUUZ.js",
+  "b/teil-ZAWI5UR6.js",
+  "b/teil-ZGVGSIBZ.js",
   "css/app.css",
   "fonts/inter-latin-wght-normal.woff2",
   "img/apple-touch-icon.png",

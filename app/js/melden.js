@@ -2,6 +2,7 @@
 // Meldungen gehen an CONFIG.melden (eigene Adresse, vom Server per E-Mail weitergeleitet). Ist der Versand noch
 // nicht eingeschaltet oder das Gerät offline, wartet die Meldung im Gerät und wird später nachgereicht.
 import { apiBasis } from './ort.js';
+import { mehr, dse } from './mehr.js';
 import { CONFIG, VERSION } from './config.js';
 import { store } from './store.js';
 import { h, esc, sfx, toast } from './ui.js';
@@ -45,7 +46,7 @@ function open() {
       <div class="picks col" id="hp-art" role="radiogroup" aria-label="Worum geht es?"></div>
       <textarea class="field" id="hp-text" rows="5" maxlength="${MAX_TEXT}" placeholder="Was ist passiert? Was hast du erwartet?" aria-label="Deine Nachricht"></textarea>
       <small class="muted" id="hp-ctx"></small>
-      <small class="muted">Bitte keine Namen oder Kontaktdaten eintragen. Mitgeschickt werden nur: App-Version, die aktuelle Seite, die Schwierigkeit${last ? ' und die zuletzt gezeigte Aufgabe' : ''}.</small>
+      <small class="muted">Bitte keine Namen eintragen. ${mehr(dse('fehler-melden'))}</small>
       <div id="hp-note"></div>
       <div class="row"><button class="btn ghost" id="hp-back" type="button">Zurück</button><button class="btn grow" type="submit">Senden</button></div>
     </form></div>`;

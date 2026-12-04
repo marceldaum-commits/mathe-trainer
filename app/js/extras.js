@@ -22,6 +22,7 @@ import { BADGES, TITLES, SKINS, titleOf, skinOpen, checkBadges } from './badges.
 import { tex } from './ui.js';
 import { installKarte, installAngebot } from './install.js';
 import { elternKarte } from './eltern-ui.js';
+import { mehr, gzw, dse } from './mehr.js';
 import { familieKarte } from './familie-ui.js';
 import { zaehle, zaehlungAn, zaehlungSetzen } from './zaehler.js';
 import { torOffen } from './tor.js';
@@ -84,7 +85,7 @@ export function settingsView() {
     <div id="st-eltern"></div>
     <section class="card stack" id="st-zaehl-box"><h3>Nutzungszählung</h3>
       <button class="schalter" id="st-zaehl" type="button" role="switch" aria-checked="true"><span class="knopf" aria-hidden="true"></span><span>Anonyme Nutzungszählung (hilft uns, die App zu verbessern)</span></button>
-      <small class="muted">Gezählt werden nur Zahlen wie „App geöffnet“ oder „Link angetippt“ – keine Kennung, kein Name, kein Lernstand. Ist der Schalter aus, wird nichts gesendet.</small></section>
+      <small class="muted">Wir zählen nur anonym, z.&nbsp;B. „App geöffnet“ – ohne Namen. Hier ausschalten. ${mehr(dse('mathe-trainer'))}</small></section>
     <section class="card stack"><h3>Schriftgröße</h3>
       <div class="umschalt drei" id="st-schrift" role="radiogroup" aria-label="Schriftgröße"><button class="pick" type="button" role="radio" data-s="klein">Klein</button><button class="pick" type="button" role="radio" data-s="normal">Normal</button><button class="pick" type="button" role="radio" data-s="gross">Groß</button></div>
       <small class="muted">Gilt für die ganze App. Ausdrucke bleiben in normaler Größe.</small></section>
@@ -101,7 +102,7 @@ export function settingsView() {
         <button class="btn small" id="st-push-an" type="button">Speichern</button></div>
       <div id="st-push-note"></div><div id="st-push-install"></div></section>` : ''}
     <section class="card stack" id="st-pro" hidden><h3>Pro-Fassung</h3>
-      <small class="muted">Mit einem Zugangscode schaltest du die Pro-Funktionen frei: Drucken und PDF, ausführliche Theorie – und mit „Pro + KI“ auch die KI-Funktionen. Der Code gilt in der Web-App (im Browser oder als installierte App) und liegt nur in diesem Gerät, es gibt kein Konto. Auf iPhone und iPad hat die App vom Home-Bildschirm einen eigenen Speicher – dort den Code einfach noch einmal eingeben.</small>
+      <small class="muted">Der Code gilt in der Web-App. ${mehr(gzw('lern-apps'))}</small>
       <div id="st-pro-stand"></div>
       <div class="row push-row" id="st-pro-zeile"><input class="field" id="st-pro-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="MT-XXXX-XXXX-XXXX" aria-label="Zugangscode">
         <button class="btn small" id="st-pro-go" type="button">Einlösen</button></div>

@@ -15,7 +15,7 @@ const srv = http.createServer((q, r) => { const u = new URL(q.url, 'http://x');
 const BASE = `http://localhost:${srv.address().port}/`;
 let n = 0, fehler = 0; const ok = (b, t) => { n++; if (!b) { fehler++; console.error('FEHLER:', t); } };
 const PFLICHT = 'Eure Lernstände werden verschlüsselt auf unserem Server in Deutschland gespeichert. Der Schlüssel liegt auf euren Geräten. Damit wir euch helfen können, falls ihr den Familien-Zugang verliert, hinterlegen wir zusätzlich eine verschlüsselte Notfall-Kopie. Sie lässt sich nur mit einem getrennt und offline aufbewahrten Schlüssel von Mathenachhilfe Online öffnen. Technisch könnten wir damit eure Lernstände lesen; wir tun das nicht und nutzen ihn nur, wenn ihr uns um Wiederherstellung bittet. Jede Wiederherstellung seht ihr hier im Protokoll.';
-const SICHER = 'Wer den Familien-Link oder den QR-Code hat, kann die Lernstände eurer Familie öffnen, ändern und löschen. Teilt ihn nur mit Personen, denen ihr vertraut, und bewahrt das Notfall-Blatt sicher auf.';
+const SICHER = 'Wer euren Familien-Link hat, kann die Lernstände öffnen, ändern und löschen. Teilt ihn nur in der Familie.';
 const KANON = { 'x-schreib': 'X-Schreib', 'x-notfall-pruef': 'X-Notfall-Pruef', 'if-match': 'If-Match', 'content-type': 'Content-Type' };
 async function anschliessen(ctx, S) {
   await ctx.route('**/familie/v1/**', async (route) => { const rq = route.request(), h = {}; for (const [k, v] of Object.entries(rq.headers())) h[KANON[k] || k] = v;
@@ -35,7 +35,7 @@ try {
     await p1.goto(`${BASE}#/einstellungen`); await einstellungenAuf(p1); await p1.waitForSelector('#fa-neu');
     ok(S.log.length === 0, `${name}: vor der Einwilligung keine Server-Anfrage`);
     await p1.click('#fa-neu'); await p1.waitForSelector('#fa-ok');
-    ok((await p1.textContent('.fa-einw p')).trim() === PFLICHT, `${name}: Pflichttext wörtlich`);
+    ok((await p1.textContent('.fa-einw details p')).trim() === PFLICHT && /Einverstanden: Eure Lernstände werden auf unserem Server gespeichert und zwischen euren Lern-Apps geteilt – ohne Konto\./.test(await p1.textContent('.fa-einw > p')), `${name}: Pflichttext wörtlich (aufklappbar) und kurze Einwilligungszeile`);
     ok(/Mehr dazu in der Datenschutzerklärung \(Abschnitt 10m\)/.test(await p1.textContent('.fa-einw')) && (await p1.textContent('#fa-ok')) === 'Einverstanden – Familie anlegen', `${name}: Link zu 10m und Knopf „Einverstanden – Familie anlegen“`);
     ok(S.log.length === 0 && await p1.locator('.fa-einw input[type=checkbox]').count() === 0, `${name}: nichts vorausgewählt, noch keine Anfrage`);
     await p1.fill('#fa-name', 'Lea'); await p1.click('#fa-ok'); await p1.waitForSelector('#fa-nr', { timeout: 15000 });
