@@ -16,6 +16,7 @@ const ggT = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b,
 const bru = (n, d) => { const g = ggT(n, d); n /= g; d /= g; return d === 1 ? `${n}` : `\\dfrac{${n}}{${d}}`; };
 const pz = (x) => `${String(x).replace('.', '{,}')}\\,\\%`;
 const dez = (x) => String(x).replace('.', '{,}');
+const dzt = (x) => String(x).replace('.', ',');   // Komma im Fließtext (ohne TeX)
 const gleichB = (n1, d1, n2, d2) => n1 * d2 === n2 * d1;
 
 /** Medizinischer Test: N Personen, c krank; Sensitivität s %, Falsch-positiv-Rate q %. Alle Anzahlen ganzzahlig. */
@@ -44,7 +45,7 @@ const bayesPos = (mode) => () => {
     ? `Von ${N} Personen sind ${c} ${KRANK}. Von den ${KRANK}en testen ${TP} positiv, von den Gesunden testen ${FP} positiv.`
     : mode === 'prozent'
       ? `Stell dir ${N} Personen vor. ${c} davon sind ${KRANK}. Der Test erkennt ${s} % der Kranken (positiv), und bei ${q} % der Gesunden schlägt er fälschlich an.`
-      : `Eine Krankheit hat die Häufigkeit ${dez(c / N * 100)} %. Der Test ist bei Kranken mit ${s} % positiv, bei Gesunden mit ${q} % (falsch positiv).`;
+      : `Eine Krankheit hat die Häufigkeit ${dzt(c / N * 100)} %. Der Test ist bei Kranken mit ${s} % positiv, bei Gesunden mit ${q} % (falsch positiv).`;
   const rechnung = mode === 'prob'
     ? `Rechne mit ${N} Personen: ${c} krank, ${N - c} gesund. Kranke und positiv: ${tex(`${c}\\cdot ${dez(s / 100)}=${TP}`)}. Gesunde und positiv: ${tex(`${N - c}\\cdot ${dez(q / 100)}=${FP}`)}.`
     : mode === 'prozent' ? `Kranke und positiv: ${tex(`${c}\\cdot ${dez(s / 100)}=${TP}`)}. Gesunde und positiv: ${tex(`${N - c}\\cdot ${dez(q / 100)}=${FP}`)}.` : `Positiv sind ${tex(`${TP}+${FP}=${TP + FP}`)} Personen.`;
@@ -85,7 +86,7 @@ const bayesFormel = () => {
   const richtig = `${dez(pa)}\\cdot ${dez(s / 100)}+${dez(Math.round((1 - pa) * 1000) / 1000)}\\cdot ${dez(q / 100)}`;
   const o = wahl(richtig, [[`${dez(pa)}\\cdot ${dez(s / 100)}`, 'Das ist nur der Zähler (Kranke und positiv). Der Nenner enthält <b>alle</b> Wege zu „positiv“: auch die Gesunden mit falsch positivem Ergebnis.'], [`${dez(s / 100)}+${dez(q / 100)}`, 'Wahrscheinlichkeiten entlang der Pfade werden <b>multipliziert</b> (mit den Anteilen der Gruppen), nicht einfach addiert.'], [`${dez(pa)}\\cdot ${dez(s / 100)}+${dez(pa)}\\cdot ${dez(q / 100)}`, `Der falsch positive Pfad gehört zu den <b>Gesunden</b>: Anteil ${tex(dez(Math.round((1 - pa) * 1000) / 1000))}, nicht ${tex(dez(pa))}.`], [`${dez(Math.round((1 - pa) * 1000) / 1000)}\\cdot ${dez(q / 100)}`, 'Das ist nur der falsch positive Pfad; der Pfad „krank und positiv“ fehlt.']]);
   if (!o) return null;
-  return A(`Eine Krankheit hat die Häufigkeit ${dez(pa * 100)} %. Der Test ist bei Kranken zu ${s} % und bei Gesunden zu ${q} % positiv. Beim Satz von Bayes für ${tex('P(\\text{krank}\\mid\\text{positiv})')} steht im Nenner die Gesamtwahrscheinlichkeit für „positiv“. Welcher Term ist das?`, '', o,
+  return A(`Eine Krankheit hat die Häufigkeit ${dzt(pa * 100)} %. Der Test ist bei Kranken zu ${s} % und bei Gesunden zu ${q} % positiv. Beim Satz von Bayes für ${tex('P(\\text{krank}\\mid\\text{positiv})')} steht im Nenner die Gesamtwahrscheinlichkeit für „positiv“. Welcher Term ist das?`, '', o,
     ['Wege zu „positiv“ im Baum: über „krank“ und über „gesund“.', 'Pfadregel: entlang des Pfades multiplizieren, die Pfade addieren.'],
     `${tex('P(\\text{positiv})')} ergibt sich aus zwei Pfaden: krank und positiv ${tex(`${dez(pa)}\\cdot ${dez(s / 100)}`)}, gesund und positiv ${tex(`${dez(Math.round((1 - pa) * 1000) / 1000)}\\cdot ${dez(q / 100)}`)}. Beide addieren.`,
     'bayes-formel', { N, c, s, q });
