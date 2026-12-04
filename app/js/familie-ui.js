@@ -15,6 +15,7 @@ const einwilligung = (knopf) => `<div class="fa-einw"><p><b>Einverstanden:</b> E
   <div class="row"><button class="btn" id="fa-ok" type="button">${knopf}</button><button class="btn ghost" id="fa-nein" type="button">Abbrechen</button></div><small class="muted" id="fa-note" role="status"></small></div>`;
 
 export function familieKarte() {
+  if (!FS.familieSichtbar()) return document.createDocumentFragment();   // Schalter V75: im Live-Stand keine Karte
   const el = h('<section class="card stack" id="familie"></section>');
   const male = async () => {
     const z = FS.lies();

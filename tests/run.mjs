@@ -1093,6 +1093,9 @@ ok(nextStreak({ n: 3, last: '2026-11-10' }, D('2026-11-12')).n === 1, 'Serie: au
   const bald = JSON.stringify((await import('../app/js/units-m.js')).MITTEL_BALD) + (((t) => t.slice(t.indexOf('const OBER_AREAS'), t.indexOf('];', t.indexOf('const OBER_AREAS'))))((await import('node:fs')).readFileSync(new URL('../app/js/units.js', import.meta.url), 'utf8')));
   ok(!/Zehnerpotenzen und wiss|Potenzfunktionen|Maßstab: Karten|Schattenwurf|Zufall simulieren|Transformationen a/.test(bald), 'Kommt bald: abgegebene Themen gestrichen (Abgleich 19.11.)');
 }
+{ const FSY = await import('../app/js/familie-sync.js');   // Schalter V75 (Leitstand 04.12.2026): Familien-Karte im Live-Stand aus, auf Test und lokal an
+  ok(FSY.FAMILIE_LIVE_AN === false && FSY.familieSichtbar('lernen.mathenachhilfe-online.com') === false && FSY.familieSichtbar('trainer.mathenachhilfe-online.com') === false, 'Familien-Schalter: im Live-Stand aus');
+  ok(FSY.familieSichtbar('lernen-test.mathenachhilfe-online.com') === true && FSY.familieSichtbar('trainer-test.mathenachhilfe-online.com') === true && FSY.familieSichtbar('localhost') === true, 'Familien-Schalter: auf Test-Stufe und lokal an'); }
 { const O = await import('../app/js/ort.js'), U = await import('../app/js/umzug.js'), fs = await import('node:fs');   // Umzug auf lernen.… (19.11.2026)
   ok(O.istTest('lernen-test.mathenachhilfe-online.com') && O.istTest('trainer-test.mathenachhilfe-online.com') && O.istTest('localhost') && !O.istTest('lernen.mathenachhilfe-online.com') && !O.istTest('trainer.mathenachhilfe-online.com'), 'Umzug: Test-Stufe an einer Stelle erkannt (lernen-test., trainer-test., lokal)');
   ok(O.neueAdresse('trainer.mathenachhilfe-online.com') === 'https://lernen.mathenachhilfe-online.com/mathetrainer/' && O.neueAdresse('trainer-test.mathenachhilfe-online.com') === 'https://lernen-test.mathenachhilfe-online.com/mathetrainer/', 'Umzug: Ziel je Stufe');

@@ -2,6 +2,10 @@
 
 Kurzfassung für Nutzer und Leitstand. Einzelheiten: `docs/PLAN.md` (Baulog) und `MELDUNG_AN_LEITSTAND.md`.
 
+## 2.5.9 – 04.12.2026 (Schalter für den Familien-Speicher, Leitstand V75)
+- **Familien-Speicher abschaltbar:** Ein Wert (`FAMILIE_LIVE_AN` in `familie-sync.js`). Im Live-Stand ist er **aus**: keine Familien-Karte, kein Aufruf des Familien-Speichers (auch nicht im Hintergrund), kein Hinweistext dazu. Auf der Test-Stufe und lokal ist er an. Der Leitstand schaltet ihn live ein, sobald der familie.js-Patch fertig und von Recht frei ist.
+- Sonst unverändert gegenüber 2.5.8.
+
 ## 2.5.8 – 04.12.2026 (Freitag-Update)
 - **Neue Einheit Oberstufe: „Satz von Bayes“** (Stochastik): den Baum umdrehen. Erst mit Anzahlen (Vierfeldertafel), dann mit Prozenten und Wahrscheinlichkeiten, negativ getestet, vier Maschinen und die Formel mit der Gesamtwahrscheinlichkeit. Mit Theorie (kurz und ausführlich), Formeln und Boss. Jede Aufgabe wird in einem eigenen Test aus dem Aufgabentext neu nachgerechnet.
 - Sonst unverändert gegenüber 2.5.7.

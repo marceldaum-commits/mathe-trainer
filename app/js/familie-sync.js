@@ -1,12 +1,17 @@
 // Familien-Speicher im Mathe-Trainer (Plattform-Baustein familie.js @ af01c5c; Bauplan FAMILIEN-SPEICHER.md v1.7; Recht A6/V8).
 // Alles hier läuft nur hinter dem Eltern-Tor (Anlegen, Beitreten, Löschen). Lernstände gehen verschlüsselt zum Server; der Schlüssel bleibt im Gerät.
 // Rechte (Codes) liegen nie im Kind-Stand. Nie ohne ausdrückliche Einwilligung („Einverstanden – Familie anlegen/beitreten“, nichts vorausgewählt).
-import { serverBasis } from './ort.js';
+import { serverBasis, istTest } from './ort.js';
 import { store } from './store.js';
 import { sicherungDaten } from './eltern.js';
 
 const LS = globalThis.localStorage;
 export const FKEY = 'mathetrainer.familie', APP = 'mathetrainer';
+/** Schalter V75 (Leitstand 04.12.2026): Im Live-Stand bleibt der Familien-Speicher aus, bis der familie.js-Patch fertig und von Recht frei ist.
+ *  Ein Wert: auf true setzen, wenn der Leitstand ihn live einschaltet. Auf Test-Stufe und lokal ist er immer an.
+ *  Aus heißt: keine Karte, kein Aufruf des Familien-Speichers (auch nicht im Hintergrund), kein Hinweistext dazu. */
+export const FAMILIE_LIVE_AN = false;
+export const familieSichtbar = (h) => FAMILIE_LIVE_AN || istTest(h);
 /** Was zum Familien-Zugang im Gerät liegt: { famId, famKey, schreib, kindId, rev?, kinder?, weg? } – oder null. */
 export const lies = () => { try { const o = JSON.parse(LS?.getItem(FKEY) || 'null'); return o && /^[\w-]{22}$/.test(o.famId || '') ? o : null; } catch { return null; } };
 const merke = (o) => { try { if (o) LS.setItem(FKEY, JSON.stringify(o)); else LS.removeItem(FKEY); } catch { /* ohne Speicher */ } };
@@ -132,7 +137,7 @@ export async function loeschen(eingabe) {
 }
 /** Nach einer Lern-Sitzung von selbst sichern: beim Verlassen der Seite und beim Zurückkehren zum Start (höchstens alle 10 Minuten). */
 export function familieAutomatik(w = globalThis.window) {
-  if (typeof w?.addEventListener !== 'function') return;
+  if (typeof w?.addEventListener !== 'function' || !familieSichtbar()) return;
   let zuletzt = 0; const los = () => { const z = lies(); if (!z?.kindId || Date.now() - zuletzt < 600e3) return; zuletzt = Date.now(); sichern().catch(() => {}); };
   w.document?.addEventListener?.('visibilitychange', () => { if (w.document.visibilityState === 'hidden') los(); });
   w.addEventListener('hashchange', () => { if (['', '#/', '#/mehr'].includes(w.location.hash)) los(); });

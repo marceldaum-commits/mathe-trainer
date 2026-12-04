@@ -2,6 +2,12 @@
 
 Neueste Meldung oben. Keine Geheimnisse, keine Personendaten (dieses Repo ist öffentlich, siehe Punkt 1).
 
+## 04.12.2026 (121) – 2.5.9 auf test: Schalter für die Familien-Karte (V75)
+
+- **Was:** `FAMILIE_LIVE_AN = false` (familie-sync.js). Im Live-Stand aus: keine Karte, kein Aufruf des Familien-Speichers, kein Hinweistext. Auf Test-Stufe und lokal immer an. Zum Einschalten live den einen Wert auf `true` setzen.
+- **Beleg:** docs/familie-schalter/ (Bildschirmfotos Eltern-Einstellungen für lernen. und lernen-test.; gemessen: live keine Karte und 0 Aufrufe an /familie/, test Karte sichtbar).
+- **Rechtsbezug: ja** (V75). Rückweg: 2.5.8 = d61d07b. Live weiterhin 2.5.2.
+
 ## 04.12.2026 (120) – 2.5.8 auf test: Einheit „Satz von Bayes“ (Freitag-Update)
 
 - **Neu:** Oberstufe, Stochastik: „Satz von Bayes“ (Baum umdrehen) mit Theorie, Formeln, Boss. Enthält die Hinweis-Diät aus 2.5.7.
